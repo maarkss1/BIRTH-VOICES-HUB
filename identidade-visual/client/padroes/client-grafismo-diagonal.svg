@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Grafismo diagonal Client">
-  <rect width="1600" height="900" fill="#FFFFFF"/>
-  <path d="M940 0h660v900H420z" fill="#FF5618"/>
-  <path d="M180 0h250L300 225H50z" fill="#FFC500"/>
-  <path d="M1290 660h310v240h-450z" fill="#FF8008"/>
-</svg>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><title>Birth Voices Hub</title><path d="M0 200 L200 0 L200 60 L60 200 Z" fill="#6366f1" opacity="0.25"/><path d="M0 200 L140 60 L200 60 L60 200 Z" fill="#22d3ee" opacity="0.2"/></svg>
