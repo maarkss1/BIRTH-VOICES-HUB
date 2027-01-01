@@ -109,7 +109,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
     { id: 'action-simulate-error', title: 'Simular Erro de Servidor API', subtitle: 'Dispara um alerta de falha de conexão simulada', icon: <Settings className="h-4 w-4" />, category: 'Ações rápidas', action: () => { alert('Erro 500: Conexão interrompida com o gateway SIP Twilio. Tentando reconectar...'); onClose(); } },
     
     // Themes
-    { id: 'theme-brand-client', title: 'Cor da Marca: Laranja Client', subtitle: 'Definir cor principal para #ff5618', icon: <Settings className="h-4 w-4" />, category: 'Temas', action: () => { useSessionStore.getState().setBrandColor('#ff5618'); onClose(); } },
+    { id: 'theme-brand-client', title: 'Cor da Marca: Ciano Birthub 360', subtitle: 'Definir cor principal para #00D4FF', icon: <Settings className="h-4 w-4" />, category: 'Temas', action: () => { useSessionStore.getState().setBrandColor('#00D4FF'); onClose(); } },
     { id: 'theme-brand-blue', title: 'Cor da Marca: Azul Royal', subtitle: 'Definir cor principal para #2563eb', icon: <Settings className="h-4 w-4" />, category: 'Temas', action: () => { useSessionStore.getState().setBrandColor('#2563eb'); onClose(); } },
     { id: 'theme-brand-purple', title: 'Cor da Marca: Roxo Imperial', subtitle: 'Definir cor principal para #7c3aed', icon: <Settings className="h-4 w-4" />, category: 'Temas', action: () => { useSessionStore.getState().setBrandColor('#7c3aed'); onClose(); } },
     { id: 'theme-brand-emerald', title: 'Cor da Marca: Verde Esmeralda', subtitle: 'Definir cor principal para #059669', icon: <Settings className="h-4 w-4" />, category: 'Temas', action: () => { useSessionStore.getState().setBrandColor('#059669'); onClose(); } },
@@ -261,7 +261,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
                       <div className="flex items-center gap-3">
                         <div
                           className="p-1.5 rounded-md"
-                          style={isSelected ? { backgroundColor: 'var(--brand-color, #ff5618)', color: accessibleBrandText } : undefined}
+                          style={isSelected ? { backgroundColor: 'var(--brand-color, #00D4FF)', color: accessibleBrandText } : undefined}
                         >
                           <span className={isSelected ? '' : 'text-slate-500 dark:text-slate-400'} aria-hidden="true">
                             {item.icon}

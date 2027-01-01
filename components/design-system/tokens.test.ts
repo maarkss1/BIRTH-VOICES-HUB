@@ -14,13 +14,13 @@ import {
 // test requirement ("contraste validado para pelo menos uma cor de marca de tenant não-padrão,
 // além da padrão") — and specifically for a pastel color, the case that breaks a naive
 // `text-white on bg-brand` assumption.
-const DEFAULT_BRAND = '#ff5618'; // Client orange — the platform default.
+const DEFAULT_BRAND = '#00D4FF'; // Birthub 360 cyan — the platform default.
 const NON_DEFAULT_TENANT_BRAND = '#fef08a'; // a very light pastel yellow a tenant might choose.
 const MID_TENANT_BRAND = '#7c3aed'; // "Roxo Imperial" — one of the CommandPalette quick presets.
 
 describe('hexToRgb / relativeLuminance / contrastRatio', () => {
   it('parses a well-formed hex color', () => {
-    expect(hexToRgb('#ff5618')).toEqual({ r: 255, g: 86, b: 24 });
+    expect(hexToRgb('#00D4FF')).toEqual({ r: 0, g: 212, b: 255 });
   });
 
   it('returns null for a malformed color instead of throwing', () => {
@@ -38,7 +38,7 @@ describe('hexToRgb / relativeLuminance / contrastRatio', () => {
   });
 
   it('gives a color no contrast against itself', () => {
-    expect(contrastRatio('#ff5618', '#ff5618')).toBeCloseTo(1, 5);
+    expect(contrastRatio('#00D4FF', '#00D4FF')).toBeCloseTo(1, 5);
   });
 });
 

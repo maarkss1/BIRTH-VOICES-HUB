@@ -281,7 +281,7 @@ export function Sidebar() {
         <div className="flex gap-1">
           <button
             onClick={() => setTheme('light')}
-            style={theme === 'light' ? { backgroundColor: 'var(--brand-color, #ff5618)', color: accessibleBrandText } : undefined}
+            style={theme === 'light' ? { backgroundColor: 'var(--brand-color, #00D4FF)', color: accessibleBrandText } : undefined}
             className={`p-1.5 rounded transition-colors ${theme === 'light' ? '' : 'text-slate-500 hover:text-slate-350 hover:bg-slate-800/40'}`}
             title="Tema Claro"
             aria-label="Tema Claro"
@@ -291,7 +291,7 @@ export function Sidebar() {
           </button>
           <button
             onClick={() => setTheme('dark')}
-            style={theme === 'dark' ? { backgroundColor: 'var(--brand-color, #ff5618)', color: accessibleBrandText } : undefined}
+            style={theme === 'dark' ? { backgroundColor: 'var(--brand-color, #00D4FF)', color: accessibleBrandText } : undefined}
             className={`p-1.5 rounded transition-colors ${theme === 'dark' ? '' : 'text-slate-500 hover:text-slate-350 hover:bg-slate-800/40'}`}
             title="Tema Escuro"
             aria-label="Tema Escuro"
@@ -301,7 +301,7 @@ export function Sidebar() {
           </button>
           <button
             onClick={() => setTheme('system')}
-            style={theme === 'system' ? { backgroundColor: 'var(--brand-color, #ff5618)', color: accessibleBrandText } : undefined}
+            style={theme === 'system' ? { backgroundColor: 'var(--brand-color, #00D4FF)', color: accessibleBrandText } : undefined}
             className={`p-1.5 rounded transition-colors ${theme === 'system' ? '' : 'text-slate-500 hover:text-slate-350 hover:bg-slate-800/40'}`}
             title="Tema do Sistema"
             aria-label="Tema do Sistema"

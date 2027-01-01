@@ -1,26 +1,55 @@
 {
-  "brand": "Client",
-  "source": "Manual de Identidade Visual - Client, versão 1.0, maio de 2021",
+  "brand": "Birth Voices Hub",
+  "ecosystem": "Birthub 360",
+  "source": "Tokens oficiais Birthub 360 (identidade-visual/birthhub360/tokens)",
   "colors": {
     "primary": {
-      "orange": { "hex": "#FF5618", "rgb": [255, 86, 24], "cmyk": [0, 84, 100, 0], "pantone": "172 C" },
-      "white": { "hex": "#FFFFFF", "rgb": [255, 255, 255], "cmyk": [0, 0, 0, 0], "pantone": "000 C" },
-      "graphite": { "hex": "#333333", "rgb": [51, 51, 51], "cmyk": [73, 67, 65, 80], "pantone": "447 C" }
+      "cyan": {
+        "hex": "#00D4FF"
+      },
+      "pink": {
+        "hex": "#FF2D9B"
+      },
+      "gold": {
+        "hex": "#FFC107"
+      }
     },
-    "secondary": {
-      "yellow": { "hex": "#FFC500", "rgb": [255, 197, 0], "cmyk": [0, 26, 100, 0], "pantone": "109 C" },
-      "orangeMedium": { "hex": "#FF8008", "rgb": [255, 128, 8], "cmyk": [0, 6, 100, 0], "pantone": "151 C" },
-      "orangeSupport": { "hex": "#FF6B10", "rgb": [255, 107, 16], "cmyk": [0, 75, 100, 0], "pantone": "2018 C" }
+    "surface": {
+      "background": {
+        "hex": "#0D0D0D"
+      },
+      "card": {
+        "hex": "#14141A"
+      },
+      "textLight": {
+        "hex": "#F8F9FF"
+      },
+      "textDark": {
+        "hex": "#0F172A"
+      }
     }
   },
+  "gradients": {
+    "brand": "linear-gradient(135deg, #00D4FF 0%, #FF2D9B 50%, #FFC107 100%)",
+    "cta": "linear-gradient(135deg, #FF2D9B 0%, #00D4FF 100%)"
+  },
   "typography": {
-    "primary": { "family": "Mont", "weights": [300, 400, 600, 700, 800, 900], "license": "commercial" },
-    "secondary": { "family": "Montserrat", "weights": [300, 400, 500, 600, 700, 900], "license": "free" }
+    "display": {
+      "family": "Sora"
+    },
+    "interface": {
+      "family": "Inter"
+    },
+    "mono": {
+      "family": "IBM Plex Mono"
+    }
   },
   "logo": {
-    "clearSpace": "Altura do símbolo ao redor da marca, conforme o diagrama do manual.",
-    "minimumDigitalWidth": { "symbol": 14, "primary": 56, "withTagline": 114 },
+    "minimumDigitalWidth": {
+      "symbol": 14,
+      "primary": 56,
+      "withTagline": 114
+    },
     "unit": "px"
   }
 }
-

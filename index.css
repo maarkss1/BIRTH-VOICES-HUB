@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 /* Class-based dark mode: ThemeContext toggles a `dark` class on <html>
@@ -9,17 +9,17 @@
   --color-brand-50: var(--brand-color-50, #fff3ec);
   --color-brand-100: var(--brand-color-100, #ffe1d0);
   --color-brand-200: var(--brand-color-200, #ffc2a1);
-  --color-brand-500: var(--brand-color-500, #ff6b10);
-  --color-brand-600: var(--brand-color-600, #ff5618);
+  --color-brand-500: var(--brand-color-500, #FF2D9B);
+  --color-brand-600: var(--brand-color-600, #00D4FF);
   --color-brand-700: var(--brand-color-700, #d84914);
   --color-brand-800: var(--brand-color-800, #b23c10);
   --color-brand-900: var(--brand-color-900, #8c2f0d);
-  --color-brand: var(--brand-color, #ff5618);
+  --color-brand: var(--brand-color, #00D4FF);
 }
 
 /* Dynamic Theme Colors mapping to custom styles */
 :root {
-  --brand-color: #ff5618;
+  --brand-color: #00D4FF;
   --bg-primary: #f7f5f3;
   --bg-surface: #ffffff;
   --text-primary: #333333;
@@ -36,7 +36,7 @@ html.dark {
 }
 
 body {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   transition: background-color 0.2s ease, color 0.2s ease;

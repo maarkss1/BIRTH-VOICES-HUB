@@ -4,7 +4,7 @@
 
 export const colors = {
   light: {
-    primary: 'var(--brand-color, #ff5618)',
+    primary: 'var(--brand-color, #00D4FF)',
     primaryHover: 'var(--brand-color-700, #d84914)',
     secondary: '#64748b', // slate-500
     success: '#10b981', // emerald-500
@@ -80,7 +80,7 @@ export const shadows = {
 
 export const typography = {
   fontFamily: {
-    sans: "'Montserrat', Arial, sans-serif",
+    sans: "'Inter', system-ui, sans-serif",
     mono: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
   },
   fontSize: {
