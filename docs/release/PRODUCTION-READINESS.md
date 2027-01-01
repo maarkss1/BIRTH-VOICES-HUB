@@ -83,7 +83,7 @@ contra o build compilado real (não mocks), mapeados a bloqueadores específicos
 |---|---|---|
 | `e2e/rbac.spec.ts` | #1 (bypass de RBAC) | Um usuário não-admin do mesmo tenant recebe `403` (não apenas UI escondida) em `GET`/`POST /api/users` |
 | `e2e/tenant-isolation.spec.ts` | #2 (vazamento cross-tenant) | Usuário do tenant A recebe `404` (não `200` nem `403` que confirmaria existência) ao buscar diretamente um agente do tenant B; a listagem do tenant B nunca contém o agente do tenant A |
-| `e2e/atlasgr-webhook.spec.ts` | #3, #5 (segredo exposto / rota sem validação de assinatura) | A rota é alcançável sem header `Origin` (nunca cai no erro de CSRF — prova que o roteamento pré-CSRF de `server.ts` está de fato ativo) e exige seu próprio segredo compartilhado, falhando fechado |
+| `e2e/client-webhook.spec.ts` | #3, #5 (segredo exposto / rota sem validação de assinatura) | A rota é alcançável sem header `Origin` (nunca cai no erro de CSRF — prova que o roteamento pré-CSRF de `server.ts` está de fato ativo) e exige seu próprio segredo compartilhado, falhando fechado |
 | `e2e/workflow-publish.spec.ts` | #13 (Studio publicando sem `ValidationEngine`) | Workflow sem nó `start` é recusado (`422`, permanece `draft`); grafo válido `start -> end` é publicado (`active`); edição estrutural subsequente rebaixa de volta a `draft` |
 
 Suíte completa: 9/9 passou, `workers=1`, mesma configuração de `CI=true` usada no workflow real.
@@ -121,13 +121,13 @@ execução do respectivo dono, sem impedir `RELEASE APPROVED` desta onda.
 | 2 | Vazamento cross-tenant | ✅ Fechado — confirmado por `__tests__/tenant-isolation.test.ts` (unitário) **e** `e2e/tenant-isolation.spec.ts` (novo, real) |
 | 3 | Segredo exposto | ✅ Nenhum segredo encontrado no diff acumulado das 3 ondas (varredura manual, ver seção própria abaixo) |
 | 4 | Deploy sem `prisma migrate deploy` aplicado | ✅ Fechado — `.github/workflows/deploy.yml` roda "Apply production database migrations" como step isolado, sem `continue-on-error`, antes do step "Deploy tested image to Cloud Run"; falha de migração impede o deploy |
-| 5 | Webhook/telefonia sem validação de assinatura/origem | ✅ Fechado — AtlasGR exige segredo compartilhado com falha fechada (confirmado por `src/features/prospecting/routes/atlasgr.routes.test.ts` e `e2e/atlasgr-webhook.spec.ts`); Twilio já confirmado na Onda 1 |
+| 5 | Webhook/telefonia sem validação de assinatura/origem | ✅ Fechado — Client exige segredo compartilhado com falha fechada (confirmado por `src/features/prospecting/routes/client.routes.test.ts` e `e2e/client-webhook.spec.ts`); Twilio já confirmado na Onda 1 |
 | 6 | Failover do `LLMGateway` | ✅ Fechado na Onda 2 — `__tests__/llmGatewayFailover.test.ts` continua verde |
 | 7 | Gravação de voz/dado de contato sem controle de acesso | ✅ Sem regressão — testes de `callLogService`/`callLogRepository` verdes |
 | 8 | Dado pessoal a IA externa sem consentimento | ✅ Sem regressão — `aiConsent.middleware.test.ts`, `voiceProspectingConsent.test.ts` verdes |
 | 9 | `packages/sip-agent` no caminho de produção | ✅ Confirmado não-copiado no `Dockerfile` (fora do meu escopo de arquivo, apenas verificação) |
 | 10 | Upload contornando antivírus | ✅ Sem regressão — `ai-auth-gating.test.ts`/testes de knowledge confirmam falha fechada do ClamAV |
-| 11 | Webhook AtlasGR/Bland sem idempotência | ✅ Sem regressão — idempotência via Redis confirmada em testes (`voiceProspectingConsent.test.ts`, log real "duplicate AtlasGR webhook delivery ignored" observado durante a execução da suíte) |
+| 11 | Webhook Client/Bland sem idempotência | ✅ Sem regressão — idempotência via Redis confirmada em testes (`voiceProspectingConsent.test.ts`, log real "duplicate Client webhook delivery ignored" observado durante a execução da suíte) |
 | 12 | RBAC padrão em onboarding de tenant novo | ✅ Confirmado — `e2e/auth.spec.ts`/`e2e/rbac.spec.ts` provam que o primeiro usuário de um tenant novo recebe role `admin` automaticamente |
 | 13 | Studio publicando sem `ValidationEngine` | ✅ Fechado na Onda 2, reconfirmado por `e2e/workflow-publish.spec.ts` (novo) |
 | 14 | Telemetria fabricada (Observability/LiveSupervisor) | ✅ Sem evidência de dado fabricado em `components/LiveSupervisor/**`; corrigido em `Observability`/dashboards na Onda 2 |
@@ -197,7 +197,7 @@ desligado), 6 controllers em 0% de cobertura de statements, Prisma duas majors a
   adicionado)
 - `e2e/rbac.spec.ts` (novo)
 - `e2e/tenant-isolation.spec.ts` (novo)
-- `e2e/atlasgr-webhook.spec.ts` (novo)
+- `e2e/client-webhook.spec.ts` (novo)
 - `e2e/workflow-publish.spec.ts` (novo)
 - `playwright.config.ts` (adicionada variável opcional `PLAYWRIGHT_CHROMIUM_EXECUTABLE`, sem efeito
   em CI/produção)

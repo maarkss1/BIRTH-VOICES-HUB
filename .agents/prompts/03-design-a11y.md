@@ -32,7 +32,7 @@ Você é o único agente autorizado a alterar `components/design-system/**`.
 - garantir que nenhuma tela nova introduzida nas Ondas 1–2 usa cor/espaçamento hardcoded em vez de
   `tokens.ts`;
 - este produto é white-label por tenant (`brandColor.controller.ts`/`routes.ts` já existem, mais o
-  pacote de identidade AtlasGR em `identidade-visual/atlasgr/`, de propriedade do 06) — garanta que
+  pacote de identidade Client em `identidade-visual/client/`, de propriedade do 06) — garanta que
   os componentes de `design-system/` reagem à cor de marca por tenant sem quebrar contraste mínimo
   (texto sobre cor de marca sólida é o erro mais comum aqui: valide 4.5:1 mesmo quando a cor de
   marca é escolhida pelo tenant, não apenas para a paleta padrão).

@@ -89,7 +89,7 @@ model Transaction {
 ```
 
 Adicionar `wallet Wallet?` e `plans Plan[]`/etc conforme necessário nas relações reversas de
-`Tenant` (mesmo padrão de `aiConsent TenantAiConsent?`/`atlasGRCallResults AtlasGRCallResult[]`
+`Tenant` (mesmo padrão de `aiConsent TenantAiConsent?`/`clientCallResults ClientCallResult[]`
 já presentes no model `Tenant`).
 
 `UsageRecord` (medição de uso — minutos de chamada, tokens de IA, armazenamento) e `Notification`

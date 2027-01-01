@@ -1,0 +1,30 @@
+:root {
+  --client-cor-laranja: #ff5618;
+  --client-cor-branco: #ffffff;
+  --client-cor-grafite: #333333;
+  --client-cor-amarelo: #ffc500;
+  --client-cor-laranja-medio: #ff8008;
+  --client-cor-laranja-apoio: #ff6b10;
+
+  --client-cor-fundo-claro: var(--client-cor-branco);
+  --client-cor-fundo-escuro: var(--client-cor-grafite);
+  --client-cor-texto: var(--client-cor-grafite);
+  --client-cor-acao: var(--client-cor-laranja);
+  --client-cor-destaque: var(--client-cor-amarelo);
+
+  --client-gradiente-superficie: linear-gradient(135deg, #ff5618 0%, #ff8008 58%, #ffc500 100%);
+
+  --client-fonte-primaria: "Mont", "Montserrat", Arial, sans-serif;
+  --client-fonte-secundaria: "Montserrat", Arial, sans-serif;
+  --client-peso-light: 300;
+  --client-peso-regular: 400;
+  --client-peso-medium: 500;
+  --client-peso-semibold: 600;
+  --client-peso-bold: 700;
+  --client-peso-black: 900;
+
+  --client-logo-minimo-simbolo: 14px;
+  --client-logo-minimo-principal: 56px;
+  --client-logo-minimo-assinatura: 114px;
+}
+

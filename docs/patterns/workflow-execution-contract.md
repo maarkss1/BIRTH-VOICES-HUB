@@ -345,7 +345,7 @@ assert; it does not duplicate their assertions as a second source of truth that 
 `knowledge`/`tool` (added Onda 5) and `tool_pending`/`voice`/`human_handoff` (added Onda 6) are
 additionally covered outside `__tests__/**` (Agent 04's own files, following the same
 co-located-test precedent already used elsewhere in the repo — e.g.
-`src/features/prospecting/routes/atlasgr.routes.test.ts`):
+`src/features/prospecting/routes/client.routes.test.ts`):
 
 - `lib/voice-runtime/HttpToolExecutor.test.ts` — SSRF defense (blocked private/reserved hosts),
   unsupported-method rejection, timeout, retry-then-succeed, retry exhaustion, non-2xx handling,

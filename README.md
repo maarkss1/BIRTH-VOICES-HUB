@@ -31,7 +31,7 @@ O servidor bloqueia a publicação de grafos que usam semântica ainda não exec
 
 ### Privacidade e consentimento
 
-Chamadas a provedores externos de IA são tenant-scoped e exigem consentimento registrado para o tenant quando carregam dados de clientes/contatos. A integração AtlasGR/Bland também aplica essa regra. Gravação de chamadas Bland é **opt-in** e fica desligada por padrão.
+Chamadas a provedores externos de IA são tenant-scoped e exigem consentimento registrado para o tenant quando carregam dados de clientes/contatos. A integração Client/Bland também aplica essa regra. Gravação de chamadas Bland é **opt-in** e fica desligada por padrão.
 
 Em produção, `BLAND_RECORD_CALLS=true` também exige `BLAND_RECORDING_APPROVED=true`, que representa aprovação explícita de privacidade/jurídico para gravação e retenção.
 
@@ -105,23 +105,23 @@ Os gates de `.github/workflows/production-preflight.yml` e `.github/workflows/de
 
 OpenAI e Anthropic são opcionais. Os modelos também podem ser definidos por `GEMINI_MODEL`, `OPENAI_MODEL` e `ANTHROPIC_MODEL`.
 
-### AtlasGR / Bland AI
+### Client / Bland AI
 
 A integração é opcional para o núcleo Twilio, mas é tratada como **bloco atômico**. Ao habilitá-la, configure todo o conjunto:
 
 - `BLAND_API_KEY`
 - `BLAND_WEBHOOK_TOKEN`
-- `ATLASGR_WEBHOOK_SECRET`
-- `ATLASGR_TENANT_ID`
-- `ATLASGR_BASE_URL`
+- `CLIENT_WEBHOOK_SECRET`
+- `CLIENT_TENANT_ID`
+- `CLIENT_BASE_URL`
 
 Opcionalmente:
 
 - `BLAND_RECORD_CALLS=false` por padrão
 - `BLAND_RECORDING_APPROVED=false` por padrão
-- `ATLASGR_WEBHOOK_IDEMPOTENCY_TTL_SECONDS=86400`
+- `CLIENT_WEBHOOK_IDEMPOTENCY_TTL_SECONDS=86400`
 
-O tenant apontado por `ATLASGR_TENANT_ID` precisa ter consentimento de IA registrado antes de dados de lead serem enviados ao provedor externo.
+O tenant apontado por `CLIENT_TENANT_ID` precisa ter consentimento de IA registrado antes de dados de lead serem enviados ao provedor externo.
 
 ## Pré-go-live e homologação
 

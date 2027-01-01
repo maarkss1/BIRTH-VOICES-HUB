@@ -9,14 +9,14 @@ const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 // ============================================================================
-// 0. ATLAS BRAND MARK
+// 0. CLIENT BRAND MARK
 // ============================================================================
 
-export function AtlasLogo({ className = 'h-5 w-5' }: { className?: string }) {
+export function BrandLogo({ className = 'h-5 w-5' }: { className?: string }) {
   return (
     <span className={`inline-flex items-center justify-center ${className}`} aria-hidden="true">
       <img
-        src="/brand/atlasgr-symbol.svg"
+        src="/brand/client-symbol.svg"
         className="h-full w-full object-contain"
         alt=""
       />

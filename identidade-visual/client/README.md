@@ -1,20 +1,20 @@
-# AtlasGR - pack de identidade visual
+# Client - pack de identidade visual
 
-Este diretório reúne os arquivos e regras de aplicação identificados no **Manual de Identidade Visual - Atlas, versão 1.0, maio de 2021**. Use este README como checklist; em caso de dúvida, prevalece o manual oficial.
+Este diretório reúne os arquivos e regras de aplicação identificados no **Manual de Identidade Visual - Client, versão 1.0, maio de 2021**. Use este README como checklist; em caso de dúvida, prevalece o manual oficial.
 
 ## Uso rápido
 
-- Priorize `logos/atlasgr-logo-principal-positivo.svg` em fundos claros.
-- Em fundos escuros, use `logos/atlasgr-logo-principal-negativo.svg`.
+- Priorize `logos/client-logo-principal-positivo.svg` em fundos claros.
+- Em fundos escuros, use `logos/client-logo-principal-negativo.svg`.
 - Use a versão com assinatura apenas quando a mensagem **Segurança e Inteligência Logística** for necessária.
-- Para favicon, avatar ou app, use `icones/atlasgr-simbolo.svg` ou os PNGs quadrados.
-- Importe `tokens/atlasgr.css` em projetos web ou use `tokens/atlasgr.json`/`tokens/atlasgr.ts` em outras stacks.
+- Para favicon, avatar ou app, use `icones/client-simbolo.svg` ou os PNGs quadrados.
+- Importe `tokens/client.css` em projetos web ou use `tokens/client.json`/`tokens/client.ts` em outras stacks.
 
 ## Paleta oficial
 
 | Papel | Cor | HEX | RGB | CMYK | Pantone |
 | --- | --- | --- | --- | --- | --- |
-| Primária | Laranja Atlas | `#FF5618` | 255, 86, 24 | 0, 84, 100, 0 | 172 C |
+| Primária | Laranja Client | `#FF5618` | 255, 86, 24 | 0, 84, 100, 0 | 172 C |
 | Primária | Branco | `#FFFFFF` | 255, 255, 255 | 0, 0, 0, 0 | 000 C |
 | Primária | Grafite | `#333333` | 51, 51, 51 | 73, 67, 65, 80 | 447 C |
 | Secundária | Amarelo | `#FFC500` | 255, 197, 0 | 0, 26, 100, 0 | 109 C |

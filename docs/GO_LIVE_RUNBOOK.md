@@ -57,7 +57,7 @@ Seguir `docs/secrets-guide.md`. O contrato é validado automaticamente por:
 node scripts/validate-production-config.mjs
 ```
 
-O validador não imprime valores de secrets. Ele falha por ausência/formato inseguro, JWT e refresh iguais, URLs públicas inválidas, CORS com localhost, Twilio fora de E.164 e configuração AtlasGR/Bland parcial.
+O validador não imprime valores de secrets. Ele falha por ausência/formato inseguro, JWT e refresh iguais, URLs públicas inválidas, CORS com localhost, Twilio fora de E.164 e configuração Client/Bland parcial.
 
 Se `BLAND_RECORD_CALLS=true`, também é obrigatório `BLAND_RECORDING_APPROVED=true`. Esse segundo switch representa aprovação explícita de privacidade/jurídico para gravação.
 

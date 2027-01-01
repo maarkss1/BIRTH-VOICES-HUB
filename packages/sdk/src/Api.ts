@@ -3211,14 +3211,14 @@ export class Api<
   };
   webhooks = {
     /**
-     * @description Server-to-server webhook, authenticated by a pre-shared secret (`X-AtlasGR-Webhook-Secret` header, compared against `ATLASGR_WEBHOOK_SECRET`) rather than a user session — mounted before CSRF protection. Idempotent per the underlying call request (`AGENTS.md` blocker #11).
+     * @description Server-to-server webhook, authenticated by a pre-shared secret (`X-Client-Webhook-Secret` header, compared against `CLIENT_WEBHOOK_SECRET`) rather than a user session — mounted before CSRF protection. Idempotent per the underlying call request (`AGENTS.md` blocker #11).
      *
      * @tags Webhooks
-     * @name AtlasgrOutboundCreate
-     * @summary AtlasGR CRM → trigger an outbound prospecting call
-     * @request POST:/webhook/atlasgr/outbound
+     * @name ClientgrOutboundCreate
+     * @summary Client CRM → trigger an outbound prospecting call
+     * @request POST:/webhook/client/outbound
      */
-    atlasgrOutboundCreate: (
+    clientOutboundCreate: (
       data: {
         /**
          * @minLength 8
@@ -3231,7 +3231,7 @@ export class Api<
         /** @maxLength 200 */
         company: string;
         /**
-         * Optional and additive — this route's original contract (owned by the sibling AtlasGR repository) did not have this field; it stays optional so a client on the old contract keeps working.
+         * Optional and additive — this route's original contract (owned by the sibling Client repository) did not have this field; it stays optional so a client on the old contract keeps working.
          * @maxLength 200
          */
         lead_id?: string;
@@ -3244,7 +3244,7 @@ export class Api<
       params: RequestParams = {},
     ) =>
       this.request<object, ErrorResponse>({
-        path: `/webhook/atlasgr/outbound`,
+        path: `/webhook/client/outbound`,
         method: "POST",
         body: data,
         type: ContentType.Json,
@@ -3253,7 +3253,7 @@ export class Api<
       }),
 
     /**
-     * @description Server-to-server webhook. `{token}` is compared against `BLAND_WEBHOOK_TOKEN` (Bland AI's outbound-call API takes a plain callback URL with no custom-header support, so the shared secret travels in the path instead of a header). Idempotent per `call_id` (`AGENTS.md` blocker #11); forwards the result to AtlasGR (`ATLASGR_BASE_URL`/api/webhooks/voice-result`) once processed.
+     * @description Server-to-server webhook. `{token}` is compared against `BLAND_WEBHOOK_TOKEN` (Bland AI's outbound-call API takes a plain callback URL with no custom-header support, so the shared secret travels in the path instead of a header). Idempotent per `call_id` (`AGENTS.md` blocker #11); forwards the result to Client (`CLIENT_BASE_URL`/api/webhooks/voice-result`) once processed.
      *
      * @tags Webhooks
      * @name BlandCreate

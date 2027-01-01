@@ -62,18 +62,18 @@ partir do próprio transcript, sem perda de progresso.
   com substituição pronta aberto.
 
 ### Agente 06 — Integrações Externas
-- **Achado crítico**: `POST /api/webhook/atlasgr/outbound` não tinha **nenhuma autenticação** —
+- **Achado crítico**: `POST /api/webhook/client/outbound` não tinha **nenhuma autenticação** —
   qualquer requisição disparava uma ligação real via Bland AI. Corrigido com segredo compartilhado
-  (`x-atlasgr-webhook-secret`, falha fechada) + validação de payload + idempotência via Redis.
+  (`x-client-webhook-secret`, falha fechada) + validação de payload + idempotência via Redis.
 - Object storage (S3/MinIO): não existia URL pré-assinada nem isolamento de tenant por path —
   implementado.
 - Antivírus (ClamAV): não existia varredura real nem política de falha — implementado com falha
   fechada (indisponibilidade/erro do scanner rejeita o upload).
-- Corrigido o único erro de lint pré-existente do baseline (`atlasgr.routes.ts:11`).
+- Corrigido o único erro de lint pré-existente do baseline (`client.routes.ts:11`).
 - **Achado que motivou o fix do Coordenador**: `csrfProtection` bloqueava (403) toda chamada
   servidor-a-servidor sem header `Origin`, incluindo o webhook recém-autenticado.
-- Achado de arquitetura (não-bloqueador): o repositório AtlasGR não chama mais
-  `/api/webhook/atlasgr/outbound` — a integração real hoje é `POST /api/voice/outbound` (domínio do
+- Achado de arquitetura (não-bloqueador): o repositório Client não chama mais
+  `/api/webhook/client/outbound` — a integração real hoje é `POST /api/voice/outbound` (domínio do
   Agente 05). A rota antiga parece código órfão, mas continua exposta em produção, então foi
   protegida mesmo assim.
 
@@ -90,9 +90,9 @@ partir do próprio transcript, sem perda de progresso.
 
 ### Coordenador (00) — fix cross-domain em `server.ts`
 - `csrfProtection` exigia `Origin` em toda requisição mutante em produção — quebrava tanto o
-  webhook AtlasGR (06) quanto, potencialmente, `/api/voice/outbound` (05) quando chamado
+  webhook Client (06) quanto, potencialmente, `/api/voice/outbound` (05) quando chamado
   servidor-a-servidor via Bearer token (mesmo problema que o Twilio já tinha resolvido antes).
-  Corrigido: `atlasgrRoutes` movido para antes do CSRF (mesmo padrão do Twilio); `csrfProtection`
+  Corrigido: `clientRoutes` movido para antes do CSRF (mesmo padrão do Twilio); `csrfProtection`
   ganhou exceção para requisição autenticada por `Authorization: Bearer` (não enfraquece a proteção
   do caminho autenticado por cookie do navegador). **Confirmação explícita do usuário obtida antes
   de editar o middleware de segurança**, por ser arquivo sensível.

@@ -27,7 +27,7 @@ Portanto:
 
 ## Missão principal
 Levar a plataforma de agentes de voz a um estado consistentemente production-ready, priorizando
-segurança, tenancy e a telefonia/integrações que já rodam com dado real (Twilio, webhook AtlasGR,
+segurança, tenancy e a telefonia/integrações que já rodam com dado real (Twilio, webhook Client,
 Bland AI) antes de UX e acabamento. Novas funcionalidades não têm prioridade sobre bloqueadores.
 
 ## Onda 0 — Preparação
@@ -60,7 +60,7 @@ Execute simultaneamente:
 - RBAC (`requireTenant`/`requireRole`) comprovadamente sem bypass em rota administrativa;
 - isolamento cross-tenant testado, não apenas assumido pelo filtro no repository;
 - credenciais (JWT secrets, webhook signing secret, chaves de provedor) protegidas e mascaradas;
-- validação de assinatura Twilio e idempotência do webhook AtlasGR/callback Bland AI comprovadas;
+- validação de assinatura Twilio e idempotência do webhook Client/callback Bland AI comprovadas;
 - `CallLog`/gravações com controle de acesso e retenção definida;
 - estratégia de `prisma migrate deploy` antes do start confirmada com o Agente 08 (implementação
   fica com 08/10, contrato com 01).

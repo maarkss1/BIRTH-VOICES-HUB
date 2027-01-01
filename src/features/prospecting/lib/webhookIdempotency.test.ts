@@ -35,7 +35,7 @@ vi.mock('../../../lib/env.js', () => ({
 
 import {
   __setIdempotencyClientForTests,
-  buildAtlasGROutboundIdempotencyKey,
+  buildClientOutboundIdempotencyKey,
   claimIdempotencyKey,
   IdempotencyCheckFailedError,
 } from './webhookIdempotency.js';
@@ -44,36 +44,36 @@ beforeEach(() => {
   __setIdempotencyClientForTests(null);
 });
 
-describe('buildAtlasGROutboundIdempotencyKey', () => {
+describe('buildClientOutboundIdempotencyKey', () => {
   it('uses the lead id when provided', () => {
-    const key = buildAtlasGROutboundIdempotencyKey({
+    const key = buildClientOutboundIdempotencyKey({
       leadId: 'lead-123',
       phoneNumber: '+5511999998888',
       name: 'Fulano',
       company: 'Acme',
     });
-    expect(key).toBe('idempotency:atlasgr-outbound-call:lead:lead-123');
+    expect(key).toBe('idempotency:client-outbound-call:lead:lead-123');
   });
 
   it('falls back to a stable hash of phone/name/company when there is no lead id', () => {
-    const keyA = buildAtlasGROutboundIdempotencyKey({
+    const keyA = buildClientOutboundIdempotencyKey({
       phoneNumber: '+55 (11) 99999-8888',
       name: 'Fulano',
       company: 'Acme',
     });
-    const keyB = buildAtlasGROutboundIdempotencyKey({
+    const keyB = buildClientOutboundIdempotencyKey({
       phoneNumber: '5511999998888',
       name: 'FULANO',
       company: 'acme',
     });
     // Different formatting/casing of the same underlying data must still dedup to the same key.
     expect(keyA).toBe(keyB);
-    expect(keyA.startsWith('idempotency:atlasgr-outbound-call:hash:')).toBe(true);
+    expect(keyA.startsWith('idempotency:client-outbound-call:hash:')).toBe(true);
   });
 
   it('produces different hash keys for genuinely different leads', () => {
-    const keyA = buildAtlasGROutboundIdempotencyKey({ phoneNumber: '+5511999998888', name: 'A', company: 'X' });
-    const keyB = buildAtlasGROutboundIdempotencyKey({ phoneNumber: '+5511999997777', name: 'B', company: 'Y' });
+    const keyA = buildClientOutboundIdempotencyKey({ phoneNumber: '+5511999998888', name: 'A', company: 'X' });
+    const keyB = buildClientOutboundIdempotencyKey({ phoneNumber: '+5511999997777', name: 'B', company: 'Y' });
     expect(keyA).not.toBe(keyB);
   });
 });

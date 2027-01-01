@@ -136,7 +136,7 @@ export default function ObservabilityPage() {
             {[
               { title: 'Global Uptime', value: '100.0%', trend: 'Estável', icon: <Server className="h-5 w-5" />, color: 'emerald' },
               { title: 'Tempo Médio de Resposta', value: `${avgLatency}ms`, trend: 'P95 Latency', icon: <Zap className="h-5 w-5" />, color: 'brand' },
-              { title: 'Total Traces (Spans)', value: totalSpans.toString(), trend: 'Métricas Ativas', icon: <Activity className="h-5 w-5" />, color: 'blue' },
+              { title: 'Empresa Cliente 2es (Spans)', value: totalSpans.toString(), trend: 'Métricas Ativas', icon: <Activity className="h-5 w-5" />, color: 'blue' },
               { title: 'Status do Sistema', value: 'Operacional', trend: 'Livre de Erros', icon: <Shield className="h-5 w-5" />, color: 'emerald' }
             ].map((metric, i) => (
               <Card key={i} className="p-5 border-slate-200/60 dark:border-slate-700/60">

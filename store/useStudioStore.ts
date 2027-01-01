@@ -333,7 +333,7 @@ export const nodeRegistry: Record<string, NodeRegistryItem> = {
     version: '2.0.0',
     compatibilities: ['condition', 'prompt', 'end'],
     dependencies: ['node-fetch-middleware'],
-    defaultConfig: { method: 'POST', endpoint: 'https://api.atlasgr.com.br/v1/leads', headers: '{"Authorization": "Bearer token_secret"}', bodyPayload: '{"name": "{{customer_name}}", "date": "{{meeting_date}}"}', timeoutMs: 4000, retryLimit: 2 },
+    defaultConfig: { method: 'POST', endpoint: 'https://api.empresa-cliente.example/v1/leads', headers: '{"Authorization": "Bearer token_secret"}', bodyPayload: '{"name": "{{customer_name}}", "date": "{{meeting_date}}"}', timeoutMs: 4000, retryLimit: 2 },
     documentation: {
       goal: 'Fires REST webhooks or fetches enterprise CRM databases in active sessions.',
       inputsDesc: ['Active flow parameters.'],

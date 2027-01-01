@@ -88,7 +88,7 @@ describe('csrfProtection (unit)', () => {
   });
 });
 
-describe('AtlasGR webhook is reachable without an Origin header (integration)', () => {
+describe('Client webhook is reachable without an Origin header (integration)', () => {
   let app: Express;
 
   beforeAll(async () => {
@@ -96,12 +96,12 @@ describe('AtlasGR webhook is reachable without an Origin header (integration)', 
   });
 
   it('never returns the CSRF rejection, with or without an Origin header', async () => {
-    const withoutOrigin = await request(app).post('/api/webhook/atlasgr/outbound').send({});
+    const withoutOrigin = await request(app).post('/api/webhook/client/outbound').send({});
     expect(withoutOrigin.status).not.toBe(403);
     expect(withoutOrigin.body?.error).not.toMatch(/Validação de origem/i);
 
     const withCrossOrigin = await request(app)
-      .post('/api/webhook/atlasgr/outbound')
+      .post('/api/webhook/client/outbound')
       .set('Origin', 'https://not-the-host.example.com')
       .send({});
     expect(withCrossOrigin.status).not.toBe(403);

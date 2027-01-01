@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import type { AtlasGROutboundPayload } from '../validators/atlasgr.schema.js';
+import type { ClientOutboundPayload } from '../validators/client.schema.js';
 
 vi.mock('../lib/webhookIdempotency.js', () => ({
-  buildAtlasGROutboundIdempotencyKey: vi.fn().mockReturnValue('idempotency:atlasgr-outbound-call:hash:test'),
+  buildClientOutboundIdempotencyKey: vi.fn().mockReturnValue('idempotency:client-outbound-call:hash:test'),
   claimIdempotencyKey: vi.fn(),
 }));
 
@@ -17,7 +17,7 @@ import { BlandConfigurationError, VoiceProspectingService } from './voice.servic
 const mockClaim = vi.mocked(claimIdempotencyKey);
 const mockGetAiConsent = vi.mocked(getAiConsent);
 
-const basePayload: AtlasGROutboundPayload = {
+const basePayload: ClientOutboundPayload = {
   phone_number: '+5511999998888',
   name: 'Fulano de Tal',
   company: 'Acme Logística',
@@ -30,7 +30,7 @@ beforeEach(() => {
   process.env.BLAND_API_KEY = 'test-bland-key';
   process.env.BLAND_WEBHOOK_TOKEN = 'test-callback-token';
   process.env.WEBHOOK_BASE_URL = 'https://hub.example.com';
-  process.env.ATLASGR_TENANT_ID = 'tenant-atlas-test';
+  process.env.CLIENT_TENANT_ID = 'tenant-client-test';
   mockClaim.mockResolvedValue(true);
   mockGetAiConsent.mockResolvedValue({
     granted: true,
@@ -64,7 +64,7 @@ describe('VoiceProspectingService.triggerOutboundCall', () => {
       callId: 'call-abc',
       status: 'queued',
     });
-    expect(mockGetAiConsent).toHaveBeenCalledWith('tenant-atlas-test');
+    expect(mockGetAiConsent).toHaveBeenCalledWith('tenant-client-test');
 
     const [, options] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect((options.headers as Record<string, string>).Authorization).toBe('test-bland-key');

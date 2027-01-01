@@ -61,7 +61,7 @@ Você é o único agente autorizado a alterar:
 - confirme rate limiting Redis em `/api/auth/login` e `/api/auth/register` (10 req/60s) além do
   limite global (200 req/60s);
 - valide `CSRF` (`Origin` header) em requisições mutantes fora das exceções documentadas para
-  webhooks (Twilio/AtlasGR/Bland AI são intencionalmente montados antes desse middleware — não
+  webhooks (Twilio/Client/Bland AI são intencionalmente montados antes desse middleware — não
   "corrija" isso sem entender por quê, ver handoff com 05 antes de qualquer mudança ali);
 - valide fluxo OIDC/Keycloak (login, callback, mapeamento de claims para `tenantId`/`role`);
 - rode `npm audit` e trate advisory aplicável; proponha upgrade mínimo seguro se necessário,

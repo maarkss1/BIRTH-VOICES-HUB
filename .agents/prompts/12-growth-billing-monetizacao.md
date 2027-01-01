@@ -63,7 +63,7 @@ transferência de propriedade definitiva, não temporária.
   `pages/Dashboard/AgentMarketplace.tsx`, que é do Agente 04 — não mova essa página para o seu
   escopo sem handoff explícito quando esse item específico for priorizado.
 - Gateway de pagamento externo (Stripe ou equivalente): se o padrão de integração de terceiro que o
-  Agente 06 já usa para AtlasGR/Bland AI (idempotência de webhook, assinatura validada, falha
+  Agente 06 já usa para Client/Bland AI (idempotência de webhook, assinatura validada, falha
   fechada) fizer sentido reaproveitar, leia `src/features/prospecting/**` como referência de padrão
   — você não edita esses arquivos, só se inspira no padrão.
 
@@ -95,7 +95,7 @@ Ver "Antes de começar" — este é o item bloqueador de todo o resto da missão
   agente introduziu em `/AGENTS.md`;
 - se integrar gateway de pagamento externo: nunca armazenar PAN/dado de cartão bruto — tokenização
   via provedor, webhook de confirmação validado por assinatura (mesma exigência que 06 já cumpre
-  para AtlasGR/Bland AI), falha fechada se a validação de assinatura não puder ser confirmada.
+  para Client/Bland AI), falha fechada se a validação de assinatura não puder ser confirmada.
 
 ### 3. Medição de uso e FinOps de IA
 - `usageMeteringService.ts`: consome os eventos acordados via handoff com 04 (custo/token de IA),

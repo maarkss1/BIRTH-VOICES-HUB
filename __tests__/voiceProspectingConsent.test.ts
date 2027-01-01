@@ -11,7 +11,7 @@ vi.mock('../src/services/settingService.js', () => ({
 }));
 
 vi.mock('../src/features/prospecting/lib/webhookIdempotency.js', () => ({
-  buildAtlasGROutboundIdempotencyKey: mocks.buildIdempotencyKey,
+  buildClientOutboundIdempotencyKey: mocks.buildIdempotencyKey,
   claimIdempotencyKey: mocks.claimIdempotencyKey,
 }));
 
@@ -32,7 +32,7 @@ beforeEach(() => {
   process.env.BLAND_API_KEY = 'test-key';
   process.env.BLAND_WEBHOOK_TOKEN = 'callback-token';
   process.env.WEBHOOK_BASE_URL = 'https://birth.example.com';
-  process.env.ATLASGR_TENANT_ID = 'tenant-atlas';
+  process.env.CLIENT_TENANT_ID = 'tenant-client';
   delete process.env.BLAND_RECORD_CALLS;
   mocks.claimIdempotencyKey.mockResolvedValue(true);
 });
@@ -42,7 +42,7 @@ afterEach(() => {
   delete process.env.BLAND_API_KEY;
   delete process.env.BLAND_WEBHOOK_TOKEN;
   delete process.env.WEBHOOK_BASE_URL;
-  delete process.env.ATLASGR_TENANT_ID;
+  delete process.env.CLIENT_TENANT_ID;
   delete process.env.BLAND_RECORD_CALLS;
 });
 
@@ -61,7 +61,7 @@ describe('VoiceProspectingService privacy boundary', () => {
       ExternalAiConsentRequiredError,
     );
 
-    expect(mocks.getAiConsent).toHaveBeenCalledWith('tenant-atlas');
+    expect(mocks.getAiConsent).toHaveBeenCalledWith('tenant-client');
     expect(mocks.claimIdempotencyKey).not.toHaveBeenCalled();
     expect(fetchMock).not.toHaveBeenCalled();
   });

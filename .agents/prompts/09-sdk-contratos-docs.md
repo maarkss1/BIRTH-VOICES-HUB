@@ -24,7 +24,7 @@ Você é o único agente autorizado a alterar `packages/sdk/**` e tudo em `docs/
 ## Antes de começar
 1. confirme que está no seu worktree/branch (`agente/09-sdk-contratos-docs`), criado a partir de
    `integracao/onda-4` (que já contém as Ondas 1–3 aprovadas e integradas);
-2. leia `.agents/handoffs/onda-*/**` relacionados a mudança de contrato de rota (webhook AtlasGR do
+2. leia `.agents/handoffs/onda-*/**` relacionados a mudança de contrato de rota (webhook Client do
    06, contrato de execução de workflow do 04/07) — o SDK e o OpenAPI precisam refletir o estado
    real da API, não o estado no momento em que o SDK foi gerado pela última vez;
 3. rode a geração do SDK a partir do `openapi.yaml` atual e compare com o que já está commitado em

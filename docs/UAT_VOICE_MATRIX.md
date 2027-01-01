@@ -48,9 +48,9 @@ Não copiar tokens, auth headers, números pessoais, prompts com PII ou transcri
 | V15 | Todos providers falham | Induzir falha total em UAT | Resultado indica `NONE`/falha real; nenhum sucesso/custo fictício | Crítica |
 | V16 | Isolamento de tenant | Tenant A e Tenant B consultam sessões/workflows próprios | Nenhum dado cruza tenants | Crítica |
 | V17 | Webhook final assinado | Finalizar chamada com callback configurado | Evento chega com assinatura HMAC válida e tenant correto | Crítica |
-| V18 | Callback duplicado | Reenviar o mesmo callback AtlasGR/Bland | Segundo processamento vira no-op/duplicado; CRM não recebe duplicata | Crítica |
+| V18 | Callback duplicado | Reenviar o mesmo callback Client/Bland | Segundo processamento vira no-op/duplicado; CRM não recebe duplicata | Crítica |
 | V19 | Callback em processamento | Concorrência controlada do mesmo call ID | Uma execução detém lock; concorrente recebe resposta retryable | Alta |
-| V20 | Falha CRM conhecida | Forçar destino AtlasGR a falhar em UAT | Lock liberado para retry; não marca como concluído | Alta |
+| V20 | Falha CRM conhecida | Forçar destino Client a falhar em UAT | Lock liberado para retry; não marca como concluído | Alta |
 | V21 | Gravação padrão | Executar chamada com `BLAND_RECORD_CALLS=false` | Nenhuma gravação ativada pelo Birth Voices | Crítica |
 | V22 | Gravação sem aprovação | Tentar configurar recording sem approval gate | Preflight/deploy bloqueia antes de produção | Crítica |
 | V23 | Login UAT público | Rodar `scripts/uat-public-smoke.mjs` | Health, login, sessão, tenant, workflow read e logout passam | Alta |

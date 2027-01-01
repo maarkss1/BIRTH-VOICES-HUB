@@ -95,19 +95,19 @@ if (present('GCP_PROJECT_ID') && !/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(value('G
   errors.push('GCP_PROJECT_ID does not match the expected Google Cloud project-id format');
 }
 
-const atlasNames = [
+const clientNames = [
   'BLAND_API_KEY',
   'BLAND_WEBHOOK_TOKEN',
-  'ATLASGR_WEBHOOK_SECRET',
-  'ATLASGR_TENANT_ID',
-  'ATLASGR_BASE_URL',
+  'CLIENT_WEBHOOK_SECRET',
+  'CLIENT_TENANT_ID',
+  'CLIENT_BASE_URL',
 ];
-const atlasEnabled = atlasNames.some(present) || value('BLAND_RECORD_CALLS').toLowerCase() === 'true';
-if (atlasEnabled) {
-  atlasNames.forEach(requireValue);
-  parseHttpsOrigin('ATLASGR_BASE_URL', value('ATLASGR_BASE_URL'));
+const clientEnabled = clientNames.some(present) || value('BLAND_RECORD_CALLS').toLowerCase() === 'true';
+if (clientEnabled) {
+  clientNames.forEach(requireValue);
+  parseHttpsOrigin('CLIENT_BASE_URL', value('CLIENT_BASE_URL'));
   if (present('BLAND_WEBHOOK_TOKEN') && value('BLAND_WEBHOOK_TOKEN').length < 24) errors.push('BLAND_WEBHOOK_TOKEN must be at least 24 characters');
-  if (present('ATLASGR_WEBHOOK_SECRET') && value('ATLASGR_WEBHOOK_SECRET').length < 32) errors.push('ATLASGR_WEBHOOK_SECRET must be at least 32 characters');
+  if (present('CLIENT_WEBHOOK_SECRET') && value('CLIENT_WEBHOOK_SECRET').length < 32) errors.push('CLIENT_WEBHOOK_SECRET must be at least 32 characters');
 }
 
 if (value('BLAND_RECORD_CALLS').toLowerCase() === 'true' && value('BLAND_RECORDING_APPROVED').toLowerCase() !== 'true') {

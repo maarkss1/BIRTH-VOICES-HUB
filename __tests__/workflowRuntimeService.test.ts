@@ -116,7 +116,7 @@ describe('workflowRuntimeService execution', () => {
     ];
     mockFindActive.mockResolvedValue(activeWorkflow(nodes, edges));
 
-    const state = await initializeWorkflowRuntime('tenant-1', { company: 'Atlas GR' });
+    const state = await initializeWorkflowRuntime('tenant-1', { company: 'Empresa Cliente' });
 
     expect(state).not.toBeNull();
     expect(state?.currentNodeId).toBe('prompt-1');
@@ -124,7 +124,7 @@ describe('workflowRuntimeService execution', () => {
 
     const prepared = prepareWorkflowTurn(state!, 'Quero saber mais');
     expect(prepared.mode).toBe('llm');
-    expect(prepared.systemInstruction).toBe('Seja objetivo com Atlas GR.');
+    expect(prepared.systemInstruction).toBe('Seja objetivo com Empresa Cliente.');
     expect(prepared.preferredProvider).toBe('OpenAI');
     expect(prepared.shouldEnd).toBe(true);
     expect(prepared.state.currentNodeId).toBe('end-1');

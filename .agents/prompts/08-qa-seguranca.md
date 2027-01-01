@@ -65,7 +65,7 @@ Cobrir, em `e2e/`:
 - Dashboard sem dado fabricado;
 - fluxo de telefonia (chamada outbound disparada, `CallLog` refletindo status real ou simulado
   claramente rotulado);
-- webhook AtlasGR/Bland AI (idempotência, autenticação);
+- webhook Client/Bland AI (idempotência, autenticação);
 - Studio (workflow inválido bloqueado, workflow válido executável);
 - Voice Runtime (failover de provedor, consentimento de IA);
 - LiveSupervisor (telemetria real, não fabricada);

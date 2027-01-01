@@ -17,7 +17,7 @@ Paralelo, máximo 3, cada um em branch/worktree próprio (`agente/01-plataforma-
 - 05 Telefonia, Chamadas e Webhooks
 - 06 Integrações Externas
 
-Prioridade sobre as demais ondas porque: (1) a plataforma já processa chamadas reais via Twilio e já tem um webhook de produção ativo consumido pelo AtlasGR (`/api/webhook/atlasgr/outbound`); (2) RBAC/tenancy quebrado ou webhook sem validação de assinatura tem impacto direto em dado pessoal e em ligação real feita para um lead. UX (02) e Studio (07) esperam a Onda 2 porque dependem de uma fundação de dados/autenticação estável.
+Prioridade sobre as demais ondas porque: (1) a plataforma já processa chamadas reais via Twilio e já tem um webhook de produção ativo consumido pelo Client (`/api/webhook/client/outbound`); (2) RBAC/tenancy quebrado ou webhook sem validação de assinatura tem impacto direto em dado pessoal e em ligação real feita para um lead. UX (02) e Studio (07) esperam a Onda 2 porque dependem de uma fundação de dados/autenticação estável.
 
 ### Antes do gate
 - revisar `.agents/handoffs/onda-1/**` com `Status: aberto` e `Prioridade: bloqueador`;

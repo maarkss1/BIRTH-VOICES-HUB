@@ -25,7 +25,7 @@ Em `components/Sidebar.tsx`:
 1. Importar: `import { NotificationCenter } from './NotificationCenter';`
 2. Substituir todo o bloco do sino de notificação (linhas ~167-180, `{/* Notification Bell
    trigger */}`) por `<NotificationCenter />` no mesmo lugar (dentro do header, ao lado do
-   `AtlasLogo`).
+   `BrandLogo`).
 3. Remover o bloco `{/* OVERLAY NOTIFICATION DRAWER / PANEL */}` inteiro (linhas ~368-448) — o
    painel agora vive dentro do próprio `NotificationCenter` (ele é fixado por `position: fixed`
    com `w-64`/`h-screen`, do mesmo tamanho do Sidebar, então some visualmente no lugar certo sem
@@ -63,7 +63,7 @@ Feito exatamente como pedido, em `components/Sidebar.tsx`:
 
 1. Import adicionado: `import { NotificationCenter } from './NotificationCenter';`.
 2. Bloco "Notification Bell trigger" (botão + badge hardcoded de `unreadCount`) substituído por
-   `<NotificationCenter />` no mesmo lugar do header, ao lado do `AtlasLogo`.
+   `<NotificationCenter />` no mesmo lugar do header, ao lado do `BrandLogo`.
 3. Bloco "OVERLAY NOTIFICATION DRAWER / PANEL" inteiro removido — o painel real agora vem de dentro
    do próprio `NotificationCenter` (fixed, `w-64`/`h-screen`), sem depender da árvore do Sidebar.
 4. State/funções mortos removidos: `notifications` (5 itens fixos), `notifOpen`/`setNotifOpen`,

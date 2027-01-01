@@ -1,6 +1,6 @@
 {
-  "brand": "AtlasGR",
-  "source": "Manual de Identidade Visual - Atlas, versão 1.0, maio de 2021",
+  "brand": "Client",
+  "source": "Manual de Identidade Visual - Client, versão 1.0, maio de 2021",
   "colors": {
     "primary": {
       "orange": { "hex": "#FF5618", "rgb": [255, 86, 24], "cmyk": [0, 84, 100, 0], "pantone": "172 C" },

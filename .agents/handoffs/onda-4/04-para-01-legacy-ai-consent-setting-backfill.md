@@ -75,7 +75,7 @@ assumi) antes de decidir — evidência levantada, com fontes:
    dias, todos dentro das Ondas 1-4 do roster de agentes (que ainda não fecharam release), sem
    nenhum indício em `docs/AUDIT.md`, `docs/RUNBOOK.md`, `ROADMAP.md` ou `.agents/runs/**` de
    onboarding de tenant real/cliente pagante nesse intervalo. `ROADMAP.md` cita apenas a
-   integração AtlasGR como "a única integração de produção real" — nada equivalente é dito sobre
+   integração Client como "a única integração de produção real" — nada equivalente é dito sobre
    tenants/clientes usando o produto fim-a-fim.
 5. Não tenho credenciais/acesso a um banco de produção real (Cloud SQL) nesta sessão para
    consultar `Setting` diretamente — a investigação acima é a evidência disponível no repositório,

@@ -25,9 +25,9 @@ function validEnv(overrides: Record<string, string> = {}) {
     BLAND_WEBHOOK_TOKEN: '',
     BLAND_RECORD_CALLS: 'false',
     BLAND_RECORDING_APPROVED: 'false',
-    ATLASGR_TENANT_ID: '',
-    ATLASGR_BASE_URL: '',
-    ATLASGR_WEBHOOK_SECRET: '',
+    CLIENT_TENANT_ID: '',
+    CLIENT_BASE_URL: '',
+    CLIENT_WEBHOOK_SECRET: '',
     ...overrides,
   };
 }
@@ -59,9 +59,9 @@ describe('production configuration validator', () => {
       BLAND_WEBHOOK_TOKEN: 'x'.repeat(32),
       BLAND_RECORD_CALLS: 'true',
       BLAND_RECORDING_APPROVED: 'false',
-      ATLASGR_TENANT_ID: 'tenant-prod',
-      ATLASGR_BASE_URL: 'https://atlas.example.com',
-      ATLASGR_WEBHOOK_SECRET: 'a'.repeat(48),
+      CLIENT_TENANT_ID: 'tenant-prod',
+      CLIENT_BASE_URL: 'https://client.example.com',
+      CLIENT_WEBHOOK_SECRET: 'a'.repeat(48),
     });
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('BLAND_RECORDING_APPROVED=true');

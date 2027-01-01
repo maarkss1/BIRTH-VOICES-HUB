@@ -6,7 +6,7 @@ BIRTH-VOICES-HUB
 Este arquivo é a regra global para qualquer agente que trabalhe neste repositório. Regras locais em `AGENTS.md` dentro de subpastas (se vierem a existir) refinam o escopo, mas nunca anulam as regras de segurança, qualidade e coordenação deste arquivo. Em caso de conflito, este arquivo vence. `CONTRIBUTING.md` continua sendo a referência para fluxo de PR/commit humano e não é substituído por este documento.
 
 ## 1. Contexto do Projeto
-Plataforma enterprise multi-tenant para criar, orquestrar e monitorar agentes autônomos de voz e texto de alto volume (atendimento, vendas e automação de fluxos empresariais). Backend Node.js/Express 5 em Clean Architecture (Controller → Service → Repository) com Prisma/PostgreSQL, frontend React 19/Vite/Zustand. Motor de voz próprio (`lib/voice-runtime/`) com failover entre provedores de LLM/TTS, integração de telefonia real via Twilio, e uma integração de produção com o CRM AtlasGR (webhook `/api/webhook/atlasgr/outbound` → chamada de qualificação via Bland AI). Roda em Cloud Run.
+Plataforma enterprise multi-tenant para criar, orquestrar e monitorar agentes autônomos de voz e texto de alto volume (atendimento, vendas e automação de fluxos empresariais). Backend Node.js/Express 5 em Clean Architecture (Controller → Service → Repository) com Prisma/PostgreSQL, frontend React 19/Vite/Zustand. Motor de voz próprio (`lib/voice-runtime/`) com failover entre provedores de LLM/TTS, integração de telefonia real via Twilio, e uma integração de produção com o CRM Client (webhook `/api/webhook/client/outbound` → chamada de qualificação via Bland AI). Roda em Cloud Run.
 
 ## 2. Regras de Código & Arquitetura (aplicam a todo agente, sempre)
 - Escreva código completo de nível de produção. NUNCA use comentários como `// TODO: implementar` ou omita trechos de código.
@@ -29,7 +29,7 @@ Plataforma enterprise multi-tenant para criar, orquestrar e monitorar agentes au
 - 03 — Design System e Acessibilidade
 - 04 — Voice Runtime e Gateway de IA
 - 05 — Telefonia, Chamadas e Webhooks
-- 06 — Integrações Externas (AtlasGR/Bland AI, Object Storage, Antivírus)
+- 06 — Integrações Externas (Client/Bland AI, Object Storage, Antivírus)
 - 07 — Studio, Workflows e Colaboração
 - 08 — QA, Testes e Segurança
 - 09 — SDK, Contratos e Documentação de API
@@ -39,7 +39,7 @@ Plataforma enterprise multi-tenant para criar, orquestrar e monitorar agentes au
 
 Prompts: `.agents/prompts/`. Nenhum agente edita o próprio prompt ou o prompt de outro agente durante a execução — mudança de prompt é decisão humana, fora do ciclo de ondas.
 
-Este roster foi definido a partir da estrutura real do repositório (ver `.agents/README.md` para o racional de cada corte de domínio), não copiado de outro projeto. Ele prioriza segurança/tenancy, telefonia real e a integração externa já em produção com o AtlasGR antes de UX e acabamento — ver "Onda 1" abaixo.
+Este roster foi definido a partir da estrutura real do repositório (ver `.agents/README.md` para o racional de cada corte de domínio), não copiado de outro projeto. Ele prioriza segurança/tenancy, telefonia real e a integração externa já em produção com o Client antes de UX e acabamento — ver "Onda 1" abaixo.
 
 O Agente 12 foi adicionado depois dos demais (roadmap pós-release, não faz parte do caminho para o
 release atual): dois handoffs sobre billing e notificações ficaram órfãos desde a Onda 2
@@ -154,13 +154,13 @@ Antes de adicionar novas funcionalidades, eliminar ou validar como resolvidos:
 2. Vazamento cross-tenant (dado de uma organização acessível por outra).
 3. Segredo exposto — Twilio, Bland AI, ElevenLabs, OpenAI/Anthropic/Gemini, `JWT_SECRET`/`REFRESH_TOKEN_SECRET`, `WEBHOOK_SIGNING_SECRET`, credenciais S3/MinIO, client secret do Keycloak.
 4. Deploy no Cloud Run capaz de iniciar sem `prisma migrate deploy` aplicado com sucesso.
-5. Rota de telefonia ou webhook (Twilio, AtlasGR, Bland AI) sem validação de assinatura/origem, permitindo requisição forjada ou replay.
+5. Rota de telefonia ou webhook (Twilio, Client, Bland AI) sem validação de assinatura/origem, permitindo requisição forjada ou replay.
 6. Failover do `LLMGateway` não caindo de fato para o provedor garantido (Gemini) quando os demais falham — falha silenciosa em chamada real com usuário/lead ao telefone.
 7. Gravação de voz ou dado de contato armazenado sem controle de acesso ou anonimização adequada.
 8. Dado pessoal enviado a provedor de IA externo (OpenAI/Anthropic/ElevenLabs/Gemini) sem consentimento registrado.
 9. `packages/sip-agent` (PoC LiveKit/3CX) conectado ao caminho de produção sem validação de latência documentada — ele existe hoje explicitamente como não-produção.
 10. Upload de arquivo contornando a varredura de antivírus (ClamAV) antes de ir para S3/MinIO.
-11. Webhook do AtlasGR (`/api/webhook/atlasgr/outbound`) ou callback da Bland AI processado sem idempotência, permitindo disparo duplicado de ligação real para o mesmo lead.
+11. Webhook do Client (`/api/webhook/client/outbound`) ou callback da Bland AI processado sem idempotência, permitindo disparo duplicado de ligação real para o mesmo lead.
 12. Onboarding/criação de novo tenant sem `Role`/`Permission` padrão consistente (RBAC quebrado para organização nova).
 13. Studio permitindo publicar/ativar um workflow que não passou pelo `ValidationEngine`.
 14. Dashboard/telemetria (Observability, LiveSupervisor) exibindo métrica fabricada em vez de dado real vindo de OpenTelemetry/BullMQ/Socket.io.
@@ -188,7 +188,7 @@ Perguntas ao usuário são último recurso e apenas para fatos externos realment
 - `components/design-system/**`: somente Agente 03.
 - `lib/voice-runtime/**` (inclusive `providers/**` e `intelligence/**`), `src/services/workflowRuntimeService.ts`: somente Agente 04. (`workflowRuntimeService.ts` não estava formalmente atribuído até a Onda 5 — ver `docs/patterns/workflow-execution-contract.md`, que já o descrevia como consumido por Agente 04/05; formalizado aqui para Agente 04, já que estender os tipos de nó do motor de execução — tool-calling, RAG de knowledge base, memória — é trabalho de IA/Gateway, não de telefonia. Agente 05 continua consumindo-o só leitura via `telephonyService.ts`, seu arquivo.)
 - `src/controllers/telephony.controller.ts`, `voiceOutbound.controller.ts`, `callLog.controller.ts`, `src/services/telephonyService.ts`, `twilioClient.ts`, `outboundCallService.ts`, `callLogService.ts`, `src/services/webhook.service.ts`, `webhook.worker.ts`, `packages/sip-agent/**`: somente Agente 05.
-- `src/features/prospecting/**` (integração AtlasGR/Bland AI), `src/infrastructure/objectStorage.ts`, `src/infrastructure/antivirus.ts`: somente Agente 06.
+- `src/features/prospecting/**` (integração Client/Bland AI), `src/infrastructure/objectStorage.ts`, `src/infrastructure/antivirus.ts`: somente Agente 06.
 - `components/studio/**`, `lib/studio/**`, `src/controllers/workflow.controller.ts`, `workflowCollab.controller.ts`, `src/services/workflowService.ts`, `workflowCollabService.ts`, `store/useStudioStore.ts`, `pages/Dashboard/VoiceStudio.tsx`: somente Agente 07.
 - `__tests__/**`, `e2e/**`, `contracts/**`, `pacts/**`, `playwright.config.ts`, `vitest.setup.ts`, `k6-load-test.js`: somente Agente 08.
 - `packages/sdk/**`, `docs/api/**`, `docs/adr/**`, `docs/sdk/**`, `docs/examples/**`, `docs/patterns/**`, `docs/cli/**`, `docs/dx/**`, `docs/webhooks/**`, `docs/ai/**`, `docs/security/**`: somente Agente 09.
@@ -245,18 +245,18 @@ Toda leitura e escrita de dados sensíveis a tenant deve comprovar:
 
 ## 16. LGPD e dados pessoais
 
-A plataforma processa dados pessoais reais: contatos, gravações de voz, transcrições de chamada, e leads recebidos via integração com o AtlasGR. A Lei Geral de Proteção de Dados (Lei 13.709/2018) se aplica integralmente, mesmo em ambiente de homologação com dados reais.
+A plataforma processa dados pessoais reais: contatos, gravações de voz, transcrições de chamada, e leads recebidos via integração com o Client. A Lei Geral de Proteção de Dados (Lei 13.709/2018) se aplica integralmente, mesmo em ambiente de homologação com dados reais.
 
 Regra geral, válida para todos os agentes:
 - nunca armazenar mais dado pessoal do que o necessário para a finalidade declarada (minimização);
 - nunca criar novo destino de armazenamento/replicação de dado pessoal (cache não governado, log persistente, exportação paralela) sem que ele herde as mesmas proteções de tenant, retenção e auditoria da origem;
-- todo dado pessoal deve ser rastreável a uma origem e, quando obtido por integração externa (AtlasGR/Bland AI), à base legal e ao fornecedor.
+- todo dado pessoal deve ser rastreável a uma origem e, quando obtido por integração externa (Client/Bland AI), à base legal e ao fornecedor.
 
 Responsabilidade por domínio:
 - **01** garante controle de acesso, hashing/criptografia de credenciais e mecanismo técnico de exclusão/anonimização de dado pessoal mediante solicitação de titular.
 - **04** garante que dado pessoal enviado a provedores de IA externos (OpenAI/Anthropic/Gemini/ElevenLabs) via `LLMGateway` só ocorre com consentimento explícito registrado e nunca mistura tenants no contexto enviado ao modelo.
 - **05** garante que gravações de chamada e `CallLog` tenham controle de acesso, retenção definida e caminho de exclusão; garante que o request-signature validation do Twilio realmente barra requisição forjada.
-- **06** garante que a integração AtlasGR/Bland AI não duplique dado pessoal fora do tenant de origem e que uploads processados por antivírus/object storage não vazem entre organizações.
+- **06** garante que a integração Client/Bland AI não duplique dado pessoal fora do tenant de origem e que uploads processados por antivírus/object storage não vazem entre organizações.
 - **08** garante, na checklist de release, que existe caminho operacional para atender solicitação de titular (acesso, correção, exclusão) e que isso está documentado.
 - **12** garante que dado de pagamento tenha o mesmo nível de controle de acesso que dado de contato, que nenhum número de cartão/PAN seja armazenado em texto claro (tokenização via gateway de pagamento, nunca dado bruto na base própria), e que o sistema de notificações não vaze evento/dado de um tenant para o e-mail/webhook de outro.
 

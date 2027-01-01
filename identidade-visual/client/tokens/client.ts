@@ -1,4 +1,4 @@
-export const atlasGrBrand = {
+export const clientBrand = {
   colors: {
     orange: "#FF5618",
     white: "#FFFFFF",
@@ -17,5 +17,5 @@ export const atlasGrBrand = {
   },
 } as const;
 
-export type AtlasGrBrand = typeof atlasGrBrand;
+export type ClientBrand = typeof clientBrand;
 

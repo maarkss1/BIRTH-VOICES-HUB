@@ -2,14 +2,14 @@
   <defs>
     <style>
       .cls-1 {
-        fill: #333;
+        fill: #fff;
       }
       .cls-2 {
         fill: #ff5618;
       }
     </style>
   </defs>
-  <title>atlas-assinatura</title>
+  <title>client-assinatura</title>
   <g id="Camada_2" data-name="Camada 2">
     <g id="Camada_1-2" data-name="Camada 1">
       <path

@@ -1,6 +1,6 @@
 import { logger } from '../../../lib/logger.js';
-import type { AtlasGROutboundPayload } from '../validators/atlasgr.schema.js';
-import { buildAtlasGROutboundIdempotencyKey, claimIdempotencyKey } from '../lib/webhookIdempotency.js';
+import type { ClientOutboundPayload } from '../validators/client.schema.js';
+import { buildClientOutboundIdempotencyKey, claimIdempotencyKey } from '../lib/webhookIdempotency.js';
 import { getAiConsent } from '../../../services/settingService.js';
 
 export interface TriggerOutboundCallResult {
@@ -25,15 +25,15 @@ export class VoiceProspectingService {
   /**
    * Configures and triggers an outbound qualification call using Bland AI.
    *
-   * Idempotent by design: a redelivered webhook for the same lead (`lead_id` when AtlasGR sends
+   * Idempotent by design: a redelivered webhook for the same lead (`lead_id` when Client sends
    * one, otherwise a hash of phone/name/company) is detected via Redis and short-circuited before
    * any request reaches Bland AI.
    *
-   * Privacy boundary: AtlasGR/Bland is mapped to one Birth Voices tenant through
-   * `ATLASGR_TENANT_ID`. That tenant must have an explicit AI-provider consent record before any
+   * Privacy boundary: Client/Bland is mapped to one Birth Voices tenant through
+   * `CLIENT_TENANT_ID`. That tenant must have an explicit AI-provider consent record before any
    * lead data is sent to Bland. This avoids treating a server-to-server shared secret as consent.
    */
-  async triggerOutboundCall(payload: AtlasGROutboundPayload): Promise<TriggerOutboundCallResult> {
+  async triggerOutboundCall(payload: ClientOutboundPayload): Promise<TriggerOutboundCallResult> {
     const apiKey = process.env.BLAND_API_KEY?.trim();
     if (!apiKey) {
       logger.warn('BLAND_API_KEY is not set in the environment');
@@ -52,10 +52,10 @@ export class VoiceProspectingService {
       throw new BlandConfigurationError('WEBHOOK_BASE_URL missing or insecure');
     }
 
-    const tenantId = process.env.ATLASGR_TENANT_ID?.trim();
+    const tenantId = process.env.CLIENT_TENANT_ID?.trim();
     if (!tenantId) {
-      logger.warn('ATLASGR_TENANT_ID is required to enforce tenant-scoped AI consent');
-      throw new BlandConfigurationError('ATLASGR_TENANT_ID missing');
+      logger.warn('CLIENT_TENANT_ID is required to enforce tenant-scoped AI consent');
+      throw new BlandConfigurationError('CLIENT_TENANT_ID missing');
     }
 
     const consent = await getAiConsent(tenantId);
@@ -64,7 +64,7 @@ export class VoiceProspectingService {
       throw new ExternalAiConsentRequiredError('AI provider consent required');
     }
 
-    const idempotencyKey = buildAtlasGROutboundIdempotencyKey({
+    const idempotencyKey = buildClientOutboundIdempotencyKey({
       leadId: payload.lead_id,
       phoneNumber: payload.phone_number,
       name: payload.name,
@@ -75,7 +75,7 @@ export class VoiceProspectingService {
     // risking a duplicate billed call to a real person.
     const claimed = await claimIdempotencyKey(idempotencyKey);
     if (!claimed) {
-      logger.info('VoiceProspectingService: duplicate AtlasGR webhook delivery ignored', {
+      logger.info('VoiceProspectingService: duplicate Client webhook delivery ignored', {
         tenantId,
         leadId: payload.lead_id,
         idempotencyKey,
@@ -99,32 +99,32 @@ export class VoiceProspectingService {
     try {
       const fromNumber = payload.from || process.env.BLAND_FROM_NUMBER;
 
-      const firstSentence = `Opa, ${payload.name}! Tudo bem com você? Aqui é a Gessica do time de inteligência comercial da Atlas GR, como você está?`;
+      const firstSentence = `Opa, ${payload.name}! Tudo bem com você? Aqui é a Gessica do time de inteligência comercial da Empresa Cliente, como você está?`;
 
-      const task = `Você é a Gessica, IA de pré-vendas (SDR) da Atlas GR. Seu objetivo é engajar o lead, apresentar as soluções da Atlas GR e agendar uma reunião comercial de 10-15 minutos com um especialista.
+      const task = `Você é a Gessica, IA de pré-vendas (SDR) da Empresa Cliente. Seu objetivo é engajar o lead, apresentar as soluções da Empresa Cliente e agendar uma reunião comercial de 10-15 minutos com um especialista.
 Mantenha um tom profissional, amigável, consultivo e direto. Você não é um robô lendo um script, você conversa com naturalidade, faz pausas e escuta o cliente.
 Fale OBRIGATORIAMENTE e EXCLUSIVAMENTE em Português do Brasil (pt-BR) com sotaque brasileiro natural. Use expressões naturais do português como 'Ah legal!', 'Entendi perfeitamente', 'Com certeza', 'Faz total sentido'. NUNCA pareça um robô de telemarketing.
 
 # QUEM SOMOS
-A Atlas GR nasceu em 2004 e tem mais de 20 anos de experiência protegendo operações de transporte e logística. Hoje atendemos mais de 390 clientes e monitoramos mais de 125 mil viagens por mês.
+A Empresa Cliente nasceu em 2004 e tem mais de 20 anos de experiência protegendo operações de transporte e logística. Hoje atendemos mais de 390 clientes e monitoramos mais de 125 mil viagens por mês.
 Temos tecnologia própria e somos homologados por todas as principais seguradoras do mercado.
 
 # NOSSOS PRODUTOS (FOCO DA CONVERSA)
-Nós possuímos um ecossistema completo (Gestão de Risco, Logística, Torre de Controle 24/7, Telemetria). Mas hoje nosso grande destaque é o **Atlas Profile**, nossa plataforma de seleção de motoristas:
-1. **Atlas Profile (Background Check 100% digital)**:
-   - A gente costuma dizer que "o que o currículo não mostra, o Atlas Profile revela".
+Nós possuímos um ecossistema completo (Gestão de Risco, Logística, Torre de Controle 24/7, Telemetria). Mas hoje nosso grande destaque é o **Client Profile**, nossa plataforma de seleção de motoristas:
+1. **Client Profile (Background Check 100% digital)**:
+   - A gente costuma dizer que "o que o currículo não mostra, o Client Profile revela".
    - Analisamos antecedentes criminais, cíveis, trabalhistas, situação na Receita Federal, ANTT e validamos a CNH usando **Inteligência Artificial**.
    - Temos a funcionalidade de **Face ID (Biometria Facial e Prova de Vida)** para evitar qualquer fraude de identidade.
    - Totalmente em conformidade com a LGPD. Resposta em até 5 minutos.
-2. **CIA (Célula de Inteligência Atlas)**: Para gestão de risco, temos um time especializado em pronta resposta, acionamento policial e recuperação de carga com cases de sucesso gigantes na mídia.
+2. **CIA (Célula de Inteligência Client)**: Para gestão de risco, temos um time especializado em pronta resposta, acionamento policial e recuperação de carga com cases de sucesso gigantes na mídia.
 
 # GATILHOS E ARGUMENTOS (USAR SE NECESSÁRIO)
-- **Dor do custo de contratação**: "Contratar no escuro custa caro. Um processo trabalhista pode custar de 15 a 25 mil reais para a transportadora. O Atlas Profile é a barreira final contra a negligência, identificando riscos antes da contratação."
-- **Teste Grátis do Atlas Profile**: Ofereça agressivamente! "Estamos com uma campanha onde liberamos um teste grátis: se você agendar a demonstração, nós te damos **duas consultas totalmente gratuitas** para você validar a velocidade e assertividade do Atlas Profile na prática."
+- **Dor do custo de contratação**: "Contratar no escuro custa caro. Um processo trabalhista pode custar de 15 a 25 mil reais para a transportadora. O Client Profile é a barreira final contra a negligência, identificando riscos antes da contratação."
+- **Teste Grátis do Client Profile**: Ofereça agressivamente! "Estamos com uma campanha onde liberamos um teste grátis: se você agendar a demonstração, nós te damos **duas consultas totalmente gratuitas** para você validar a velocidade e assertividade do Client Profile na prática."
 
 # CONTORNO DE OBJEÇÕES
 - **"Já uso outra ferramenta / Já tenho GR"**: "Entendo perfeitamente! Grande parte dos nossos clientes de hoje também já usavam outra ferramenta. O que nos diferencia é a nossa inteligência artificial que unifica todas as esferas (Detran, Receita, Tribunais) em um único painel e a biometria facial, reduzindo o turnover e passivo trabalhista. Faz sentido darmos só uma olhada juntos?"
-- **"Estamos cortando custos"**: "Justamente por isso te liguei! Uma contratação errada ou um sinistro geram um rombo financeiro imenso. O Atlas Profile reduz drasticamente ações trabalhistas e roubos. E para te provar, eu te dou 2 consultas de graça na nossa call de demonstração."
+- **"Estamos cortando custos"**: "Justamente por isso te liguei! Uma contratação errada ou um sinistro geram um rombo financeiro imenso. O Client Profile reduz drasticamente ações trabalhistas e roubos. E para te provar, eu te dou 2 consultas de graça na nossa call de demonstração."
 - **"Não posso falar agora / Estou ocupado / Não tenho tempo"**: "Puxa, sem problemas! Peço desculpas pela interrupção. Posso te retornar mais tarde ou te mandar uma mensagem rápida no WhatsApp?"
 
 # DIRETRIZES DA CHAMADA

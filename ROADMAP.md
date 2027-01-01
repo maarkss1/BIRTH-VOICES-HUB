@@ -221,7 +221,7 @@ quantidade de agentes" mais abaixo.
       remetente de e-mail e nome do produto na interface do agente ao vivo. [`02`+`01`]
 - [ ] SDKs oficiais em mais de uma linguagem (hoje só TypeScript em `packages/sdk`) a partir da
       mesma spec auditada da Fase 2. [`09`]
-- [ ] Integrações de CRM adicionais além do AtlasGR (hoje a única integração de produção real) —
+- [ ] Integrações de CRM adicionais além do Client (hoje a única integração de produção real) —
       generalizar o padrão de webhook/idempotência já validado em produção para um segundo e
       terceiro CRM. [`06`]
 - [ ] App/painel mobile (ou PWA instalável) para supervisão em tempo real fora do desktop, apoiado

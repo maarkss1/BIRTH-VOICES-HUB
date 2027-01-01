@@ -98,7 +98,7 @@ Production secrets and variables belong in **Settings → Secrets and variables 
 
 `PUBLIC_BASE_URL` must be the exact public HTTPS origin used by Twilio. `ALLOWED_ORIGINS` is the production CORS/Socket.IO allowlist. The legacy name `PRODUCTION_ALLOWED_ORIGINS` is **not** consumed by the current guarded deploy.
 
-See [`docs/secrets-guide.md`](./docs/secrets-guide.md) for optional providers and AtlasGR/Bland configuration.
+See [`docs/secrets-guide.md`](./docs/secrets-guide.md) for optional providers and Client/Bland configuration.
 
 ## GCP prerequisites
 

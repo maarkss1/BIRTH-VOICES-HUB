@@ -11,7 +11,7 @@ Antes do primeiro uso real:
 1. rotacione qualquer credencial que tenha aparecido em commit, log ou artefato público;
 2. atualize o valor novo apenas em **Settings → Secrets and variables → Actions → environment `production`**;
 3. invalide o valor antigo no sistema de origem;
-4. nunca reutilize o valor exposto como `ATLASGR_WEBHOOK_SECRET`, `BLAND_WEBHOOK_TOKEN` ou outro segredo.
+4. nunca reutilize o valor exposto como `CLIENT_WEBHOOK_SECRET`, `BLAND_WEBHOOK_TOKEN` ou outro segredo.
 
 Não reescreva o histórico compartilhado automaticamente sem coordenar com todos os clones e branches. Rotação é o controle obrigatório; limpeza de histórico é uma ação separada.
 
@@ -58,9 +58,9 @@ OpenAI e Anthropic são opcionais. Se suas chaves não existirem, o gateway cont
 
 Mudança de modelo deve ser validada em staging/CI funcional antes de produção. Não use um identificador inventado apenas para silenciar erro de provider.
 
-## AtlasGR / Bland AI: bloco opcional, porém atômico
+## Client / Bland AI: bloco opcional, porém atômico
 
-O núcleo Twilio pode operar sem esta integração. Porém, se **qualquer** configuração AtlasGR/Bland for cadastrada, o preflight exige o bloco completo para evitar uma integração parcialmente ativa.
+O núcleo Twilio pode operar sem esta integração. Porém, se **qualquer** configuração Client/Bland for cadastrada, o preflight exige o bloco completo para evitar uma integração parcialmente ativa.
 
 ### Secrets
 
@@ -68,17 +68,17 @@ O núcleo Twilio pode operar sem esta integração. Porém, se **qualquer** conf
 |---|---|
 | `BLAND_API_KEY` | Disparo da chamada no provedor Bland AI. |
 | `BLAND_WEBHOOK_TOKEN` | Token da URL de callback Bland → Birth Voices. |
-| `ATLASGR_WEBHOOK_SECRET` | Segredo compartilhado AtlasGR ↔ Birth Voices. Não existe valor default no código. |
+| `CLIENT_WEBHOOK_SECRET` | Segredo compartilhado Client ↔ Birth Voices. Não existe valor default no código. |
 
 ### Variables
 
 | Variable | Uso |
 |---|---|
-| `ATLASGR_TENANT_ID` | Tenant Birth Voices dono da integração. O consentimento de IA é verificado neste tenant antes de enviar dados do lead à Bland. |
-| `ATLASGR_BASE_URL` | Origem HTTPS do CRM AtlasGR que recebe o resultado da chamada. Não há fallback para localhost. |
+| `CLIENT_TENANT_ID` | Tenant Birth Voices dono da integração. O consentimento de IA é verificado neste tenant antes de enviar dados do lead à Bland. |
+| `CLIENT_BASE_URL` | Origem HTTPS do CRM Client que recebe o resultado da chamada. Não há fallback para localhost. |
 | `BLAND_RECORD_CALLS` | `false` por padrão. Só use `true` depois de validar base legal, aviso/consentimento e retenção de gravações. |
 | `BLAND_RECORDING_APPROVED` | Segundo gate de produção. Deve ser `true` se, e somente se, a gravação tiver aprovação explícita de privacidade/jurídico. |
-| `ATLASGR_WEBHOOK_IDEMPOTENCY_TTL_SECONDS` | Janela de deduplicação. Padrão do código: 86400 segundos. |
+| `CLIENT_WEBHOOK_IDEMPOTENCY_TTL_SECONDS` | Janela de deduplicação. Padrão do código: 86400 segundos. |
 
 Se `BLAND_RECORD_CALLS=true` e `BLAND_RECORDING_APPROVED` não for exatamente `true`, o preflight/deploy falha antes da promoção.
 
@@ -122,7 +122,7 @@ Preflight vermelho é **NO-GO**.
 - [ ] Confirmar que o `TWILIO_FROM_NUMBER` pertence à conta ou é caller ID verificado.
 - [ ] Configurar no console Twilio os webhooks usando a mesma `PUBLIC_BASE_URL`.
 - [ ] Registrar consentimento de IA para cada tenant que usará provedores externos.
-- [ ] Se AtlasGR/Bland estiver habilitado, preencher o bloco completo e manter gravação desligada até aprovação específica.
+- [ ] Se Client/Bland estiver habilitado, preencher o bloco completo e manter gravação desligada até aprovação específica.
 - [ ] Se gravação for aprovada, cadastrar também `BLAND_RECORDING_APPROVED=true` após a aprovação formal.
 - [ ] Rotacionar qualquer segredo que já tenha aparecido no histórico Git.
 - [ ] Executar **Production Preflight (No Deploy)** e exigir `SUCCESS`.

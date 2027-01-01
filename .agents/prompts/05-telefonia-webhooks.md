@@ -66,7 +66,7 @@ Você é o único agente autorizado a alterar os arquivos acima, inclusive `pack
   reais documentados — nunca conecte silenciosamente (ver `/AGENTS.md` → "Bloqueadores
   prioritários", item 9).
 
-### 5. Webhook AtlasGR / Bland AI — coordenação com 06
+### 5. Webhook Client / Bland AI — coordenação com 06
 Você não é dono de `src/features/prospecting/**` (isso é do 06), mas o `webhook.service.ts` que
 você possui pode ser o mecanismo de entrega usado por integrações externas. Alinhe com 06 o
 contrato de payload/assinatura antes de qualquer mudança que afete os dois lados.

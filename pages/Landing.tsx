@@ -10,7 +10,7 @@ import {
   LockKeyhole, Server, UserCheck, Sun, Moon, Mic
 } from 'lucide-react';
 import { useTheme } from '../components/design-system/ThemeContext';
-import { Card, Button, Badge, Progress, useToast, ToastContainer, AtlasLogo } from '../components/design-system';
+import { Card, Button, Badge, Progress, useToast, ToastContainer, BrandLogo } from '../components/design-system';
 import { getAccessibleTextOnBrand } from '../components/design-system/tokens';
 import { useSessionStore } from '../store/useSessionStore';
 
@@ -244,7 +244,7 @@ export default function LandingPage() {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
             <div className="p-1.5 bg-white dark:bg-slate-900 rounded-lg shadow-sm border border-slate-100 dark:border-slate-800 transition-transform group-hover:scale-105">
-              <AtlasLogo className="h-6 w-6" />
+              <BrandLogo className="h-6 w-6" />
             </div>
             <div className="text-left">
               <h1 className="text-base font-extrabold leading-none tracking-tight text-slate-950 dark:text-white">Birth Hub 360</h1>
@@ -337,7 +337,7 @@ export default function LandingPage() {
               <div className="pt-6 border-t border-slate-200 dark:border-slate-800 space-y-3.5">
                 <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Aprovado por líderes de tecnologia e vendas</p>
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-4 text-xs font-extrabold text-slate-400 dark:text-slate-500">
-                  <span className="flex items-center gap-1"><Server className="h-4 w-4" /> ATLASGR</span>
+                  <span className="flex items-center gap-1"><Server className="h-4 w-4" /> CLIENT</span>
                   <span className="flex items-center gap-1"><Layers className="h-4 w-4" /> NEXUS GROUP</span>
                   <span className="flex items-center gap-1"><KeyRound className="h-4 w-4" /> VELOX CORP</span>
                   <span className="flex items-center gap-1"><LockKeyhole className="h-4 w-4" /> ORBIT SALES</span>
@@ -425,7 +425,7 @@ export default function LandingPage() {
                           <div>
                             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1">PROMPT DE PERSONALIDADE DA IA</span>
                             <div className="text-[11px] font-mono leading-relaxed text-slate-650 dark:text-slate-350 bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
-                              <span className="text-brand"># CONTEXTO:</span> Você é a Catarina, especialista virtual em prospecção e qualificação de leads da ATLASGR. Seu foco é identificar sinais de fit comercial (ex: orçamento disponível, autoridade de decisão) de forma consultiva e rápida.<br/>
+                              <span className="text-brand"># CONTEXTO:</span> Você é a Catarina, especialista virtual em prospecção e qualificação de leads da CLIENT. Seu foco é identificar sinais de fit comercial (ex: orçamento disponível, autoridade de decisão) de forma consultiva e rápida.<br/>
                               <span className="text-brand"># REGRAS:</span> Colete dados-chave do lead, registre o nível de interesse subjetivo se descrito, nunca prometa condições que não foram aprovadas. Se um lead quente for identificado, encaminhe imediatamente para o time comercial.
                             </div>
                           </div>
@@ -1366,7 +1366,7 @@ export default function LandingPage() {
                 </div>
                 <div className="text-xs">
                   <p className="font-bold text-slate-900 dark:text-white">Mariana Lima</p>
-                  <p className="text-[10px] text-slate-450 uppercase font-bold">Diretora Comercial — ATLASGR</p>
+                  <p className="text-[10px] text-slate-450 uppercase font-bold">Diretora Comercial — CLIENT</p>
                 </div>
               </div>
             </Card>
@@ -1527,7 +1527,7 @@ export default function LandingPage() {
           <div className="col-span-2 space-y-4">
             <div className="flex items-center gap-3">
               <div className="p-1.5 bg-white rounded-lg">
-                <AtlasLogo className="h-6 w-6" />
+                <BrandLogo className="h-6 w-6" />
               </div>
               <div className="text-left">
                 <h1 className="text-base font-extrabold leading-none tracking-tight text-white">Birth Hub 360</h1>

@@ -9,7 +9,7 @@
 Ao resolver `.agents/handoffs/onda-1/06-para-00-csrf-bloqueia-webhooks-servidor-servidor.md`
 (commit `e9a80e2` em `integracao/onda-1`), alterei `src/middlewares/index.ts` (`csrfProtection`)
 para pular a checagem de `Origin` em requisições autenticadas por `Authorization: Bearer ...`, e
-`server.ts`/`src/routes/index.ts` para montar `atlasgrRoutes` antes de `csrfProtection` (mesmo
+`server.ts`/`src/routes/index.ts` para montar `clientRoutes` antes de `csrfProtection` (mesmo
 padrão do `telephonyRoutes`). Não escrevi teste automatizado para isso — `__tests__/**` é
 propriedade exclusiva sua, e o usuário confirmou explicitamente que eu não deveria escrever nela.
 
@@ -17,8 +17,8 @@ propriedade exclusiva sua, e o usuário confirmou explicitamente que eu não dev
 
 - `src/middlewares/index.ts` (`csrfProtection`) — exceção Bearer, linhas adicionadas logo no início
   do bloco `if (['POST', 'PUT', 'DELETE'].includes(req.method))`.
-- `server.ts` — `atlasgrRoutes` montado antes de `app.use(csrfProtection)`.
-- `src/routes/index.ts` — `atlasgrRoutes` removido do agregador `apiRoutes`.
+- `server.ts` — `clientRoutes` montado antes de `app.use(csrfProtection)`.
+- `src/routes/index.ts` — `clientRoutes` removido do agregador `apiRoutes`.
 
 ## Alteração necessária
 
@@ -27,14 +27,14 @@ não existe hoje) cobrindo:
 1. `csrfProtection` unitário: rejeita `POST` sem `Origin` e sem `Bearer` em produção (403); permite
    `POST` com `Authorization: Bearer ...` e sem `Origin` mesmo em produção; continua rejeitando
    `Origin` divergente de `Host` em produção; continua permitindo `Origin` == `Host`.
-2. Integração via `appPromise`/`supertest`: `POST /api/webhook/atlasgr/outbound` sem header
+2. Integração via `appPromise`/`supertest`: `POST /api/webhook/client/outbound` sem header
    `Origin` nunca retorna a mensagem de erro de CSRF (`Validação de origem de segurança (CSRF)
    falhou.`), com ou sem `Origin` presente — confirma que a rota está de fato alcançável antes do
    middleware, não só que a função isolada se comporta bem.
 
 ## Teste esperado
 
-Ver item acima — os 4 casos unitários + o caso de integração da rota AtlasGR.
+Ver item acima — os 4 casos unitários + o caso de integração da rota Client.
 
 ## Contexto adicional
 
@@ -77,10 +77,10 @@ describe('csrfProtection', () => {
   });
 });
 
-describe('AtlasGR webhook is reachable without an Origin header', () => {
+describe('Client webhook is reachable without an Origin header', () => {
   it('never returns the CSRF rejection', async () => {
     const app: Express = await appPromise;
-    const res = await request(app).post('/api/webhook/atlasgr/outbound').send({});
+    const res = await request(app).post('/api/webhook/client/outbound').send({});
     expect(res.status).not.toBe(403);
     expect(res.body?.error).not.toMatch(/Validação de origem/i);
   });
@@ -93,7 +93,7 @@ Onda 3, Agente 08. Criado `__tests__/csrfProtection.test.ts` cobrindo os 4 casos
 (rejeita mutação sem Origin/sem Bearer em produção; permite Bearer sem Origin em produção; rejeita
 Origin divergente de Host em produção; permite Origin == Host) mais um quinto caso (métodos não
 mutantes como GET nunca são tocados pelo middleware), e o caso de integração via
-`appPromise`/`supertest`: `POST /api/webhook/atlasgr/outbound` nunca retorna a mensagem de erro de
+`appPromise`/`supertest`: `POST /api/webhook/client/outbound` nunca retorna a mensagem de erro de
 CSRF, com ou sem `Origin` presente (a rejeição observada é a de autenticação do webhook — segredo
 ausente —, não a de CSRF, confirmando que a rota está de fato alcançável antes do middleware).
 6/6 testes verdes (`npx vitest run __tests__/csrfProtection.test.ts`); typecheck e lint limpos.

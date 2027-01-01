@@ -5,13 +5,13 @@
 Este roster não é uma cópia de outro projeto — foi definido a partir da estrutura real deste
 repositório (Clean Architecture Controller→Service→Repository, motor de voz próprio em
 `lib/voice-runtime/`, telefonia Twilio real, Studio de workflows via `@xyflow/react`, integração
-de produção com o CRM AtlasGR, multi-tenancy por `tenantId` em quase todo modelo Prisma, deploy em
+de produção com o CRM Client, multi-tenancy por `tenantId` em quase todo modelo Prisma, deploy em
 Cloud Run com Keycloak/observabilidade via `docker-compose.opensource.yml`).
 
 A Onda 1 prioriza **01 (Plataforma/Segurança/Tenancy)**, **05 (Telefonia/Webhooks)** e
 **06 (Integrações Externas)** — não "Produto/UX" como em outros projetos — porque esta plataforma
-já processa chamadas reais via Twilio e já tem um webhook de produção consumido pelo AtlasGR
-(`/api/webhook/atlasgr/outbound`). Um bug de tenancy ou de validação de webhook aqui tem impacto
+já processa chamadas reais via Twilio e já tem um webhook de produção consumido pelo Client
+(`/api/webhook/client/outbound`). Um bug de tenancy ou de validação de webhook aqui tem impacto
 direto em dado pessoal e pode disparar uma ligação real para um lead errado — isso pesa mais do que
 polir navegação antes da fundação estar sólida.
 

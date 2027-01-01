@@ -2,7 +2,7 @@ import React, { useId, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { auth } from '../lib/auth';
-import { AtlasLogo } from '../components/design-system';
+import { BrandLogo } from '../components/design-system';
 import { getAccessibleTextOnBrand } from '../components/design-system/tokens';
 import { useSessionStore } from '../store/useSessionStore';
 
@@ -61,7 +61,7 @@ export default function RegisterPage() {
         <div className="p-8">
           <div className="flex items-center gap-3 mb-8 justify-center">
             <div className="p-2 bg-white border border-slate-200 rounded-lg">
-              <AtlasLogo className="h-6 w-6" />
+              <BrandLogo className="h-6 w-6" />
             </div>
             <h1 className="text-2xl font-bold text-slate-900">Birth Voices Hub</h1>
           </div>

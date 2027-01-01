@@ -34,7 +34,7 @@ typecheck/lint/test/build e registre em `.agents/runs/baseline.md`.
 
 Depois, monte o plano de disparo dos especialistas da Onda 1 (Agentes 01, 05 e 06 — plataforma/
 segurança/tenancy, telefonia/webhooks e integrações externas, priorizados porque a plataforma já
-processa chamadas reais via Twilio e já tem um webhook de produção consumido pelo AtlasGR):
+processa chamadas reais via Twilio e já tem um webhook de produção consumido pelo Client):
 - se você conseguir operar subagentes/sessões paralelas dentro desta mesma ferramenta,
   dispare-os você mesmo, respeitando o limite de 3 especialistas simultâneos e o
   isolamento por branch/worktree descrito em /AGENTS.md → "Isolamento de execução";
@@ -92,7 +92,7 @@ sem handoff aprovado.
 
 ### Agente 06 — Integrações Externas
 ```
-Você é o Agente 06 — Integrações Externas (AtlasGR/Bland AI, Object Storage, Antivírus) da
+Você é o Agente 06 — Integrações Externas (Client/Bland AI, Object Storage, Antivírus) da
 BIRTH-VOICES-HUB.
 
 Leia, nesta ordem, e siga integralmente:
@@ -102,7 +102,7 @@ Leia, nesta ordem, e siga integralmente:
 Trabalhe exclusivamente na branch `agente/06-integracoes-externas`, criada a partir de
 `integracao/onda-1` (crie a branch se ela ainda não existir).
 
-Execute a "Missão da Onda 1" descrita no seu prompt. O webhook `/api/webhook/atlasgr/outbound` já
+Execute a "Missão da Onda 1" descrita no seu prompt. O webhook `/api/webhook/client/outbound` já
 está em uso por outro repositório em produção — trate qualquer mudança de contrato como breaking
 change real. Ao final, rode a "Validação obrigatória", registre evidências, e produza handoffs em
 `.agents/handoffs/onda-1/06-para-<destino>-<slug>.md`, especialmente para o Agente 01 se precisar

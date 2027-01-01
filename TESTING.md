@@ -71,7 +71,7 @@ A suíte em `e2e/` cobre, contra o build compilado real (não contra mocks), no 
   roteamento real, não só no middleware isolado;
 - isolamento de tenant (`tenant-isolation.spec.ts`): um usuário do tenant A nunca lê nem lista um
   agente criado no tenant B (`404` no lookup direto, ausente da listagem) — prova bloqueador #2;
-- webhook AtlasGR (`atlasgr-webhook.spec.ts`): a rota `/api/webhook/atlasgr/outbound` é alcançável
+- webhook Client (`client-webhook.spec.ts`): a rota `/api/webhook/client/outbound` é alcançável
   sem header `Origin` (nunca cai no erro de CSRF) e exige sua própria autenticação por segredo
   compartilhado, falha fechada quando o segredo não está configurado — prova bloqueadores #3 e #5;
 - Studio/publish gate (`workflow-publish.spec.ts`): um workflow sem nó `start` é recusado no
